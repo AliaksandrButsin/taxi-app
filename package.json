@@ -1,0 +1,17 @@
+{
+  "name": "cash-ride-apps",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "passenger": "npm run start --workspace=cash",
+    "driver": "npm run start --workspace=cash-driver",
+    "passenger:web": "npm run web --workspace=cash",
+    "driver:web": "npm run web --workspace=cash-driver",
+    "typecheck": "npm run typecheck --workspace=@cash/shared && npm run typecheck --workspace=cash && npm run typecheck --workspace=cash-driver",
+    "test": "npm run test --workspace=@cash/shared"
+  }
+}
