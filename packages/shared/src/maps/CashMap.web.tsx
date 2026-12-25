@@ -88,5 +88,18 @@ export function CashMap({
     map.easeTo({ center: [center.longitude, center.latitude], duration: 400 });
   }, [center, markers, route]);
 
-  return <div ref={containerRef} style={{ position: 'absolute', inset: 0 }} />;
+  return (
+    <div
+      ref={containerRef}
+      className="cash-map-root"
+      style={{
+        position: 'absolute',
+        inset: 0,
+        overflow: 'hidden',
+        // Own containing block so MapLibre markers stay inside the map, even when a parent screen is transformed.
+        transform: 'translateZ(0)',
+        zIndex: 0,
+      }}
+    />
+  );
 }

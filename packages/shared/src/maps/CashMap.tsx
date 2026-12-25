@@ -43,6 +43,6 @@ export function CashMap({
 }
 
 const styles = StyleSheet.create({
-  wrap: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 },
+  wrap: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, overflow: 'hidden', zIndex: 0 },
   map: { flex: 1, backgroundColor: '#d9e2d3' },
 });

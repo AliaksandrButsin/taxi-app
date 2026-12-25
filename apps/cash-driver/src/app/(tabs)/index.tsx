@@ -1,5 +1,5 @@
 import { CashMap, driverTheme, formatEur, useDeviceLocation, useI18n } from '@cash/shared';
-import { router } from 'expo-router';
+import { router, useIsFocused } from 'expo-router';
 import { useEffect } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { useDriver } from '../../state';
@@ -9,6 +9,7 @@ export default function DriverHome() {
   const location = useDeviceLocation();
   const { online, goOnline, goOffline, request, offerRequest, acceptRequest, declineRequest, tripStatus } =
     useDriver();
+  const focused = useIsFocused();
 
   useEffect(() => {
     if (!online || request || tripStatus !== 'idle') return;
@@ -21,17 +22,20 @@ export default function DriverHome() {
   }, [tripStatus, request]);
 
   return (
-    <View style={{ flex: 1, backgroundColor: driverTheme.bg }}>
-      <CashMap
-        center={location.coords}
-        markers={[{ id: 'me', coords: location.coords, color: '#E8A838' }]}
-      />
+    <View style={{ flex: 1, backgroundColor: driverTheme.bg, overflow: 'hidden' }}>
+      {focused ? (
+        <CashMap
+          center={location.coords}
+          markers={[{ id: 'me', coords: location.coords, color: '#E8A838' }]}
+        />
+      ) : null}
       <View
         style={{
           position: 'absolute',
           left: 16,
           right: 16,
           bottom: 24,
+          zIndex: 2,
           backgroundColor: driverTheme.mapOverlay,
           borderRadius: 22,
           padding: 16,
@@ -64,6 +68,7 @@ export default function DriverHome() {
             left: 16,
             right: 16,
             top: 56,
+            zIndex: 3,
             backgroundColor: driverTheme.bgElevated,
             borderRadius: 20,
             padding: 16,

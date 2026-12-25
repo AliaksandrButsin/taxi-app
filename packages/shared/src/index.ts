@@ -9,6 +9,7 @@ export * from './storage';
 export * from './demoBackend';
 export * from './location';
 export * from './ui';
+export * from './tabBar';
 export * from './i18n/en';
 export * from './i18n/languages';
 export * from './i18n/catalog';

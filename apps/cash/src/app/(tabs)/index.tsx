@@ -5,7 +5,7 @@ import {
   useDeviceLocation,
   useI18n,
 } from '@cash/shared';
-import { router } from 'expo-router';
+import { router, useIsFocused } from 'expo-router';
 import { useEffect } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { usePassenger } from '../../state';
@@ -14,6 +14,7 @@ export default function HomeMap() {
   const { t } = useI18n();
   const { pickup, destination, setPickup, places } = usePassenger();
   const location = useDeviceLocation();
+  const focused = useIsFocused();
 
   useEffect(() => {
     if (location.fromDevice) {
@@ -26,16 +27,18 @@ export default function HomeMap() {
   }, [location.fromDevice, location.coords, setPickup, t]);
 
   return (
-    <View style={{ flex: 1, backgroundColor: passengerTheme.bg }}>
-      <CashMap
-        center={pickup.coords}
-        markers={[
-          { id: 'me', coords: pickup.coords, color: '#1F6F6A' },
-          ...(destination ? [{ id: 'dest', coords: destination.coords, color: '#C9842A' }] : []),
-        ]}
-        route={destination ? [pickup.coords, destination.coords] : undefined}
-      />
-      <View style={{ position: 'absolute', top: 56, left: 16, right: 16, flexDirection: 'row', gap: 8 }}>
+    <View style={{ flex: 1, backgroundColor: passengerTheme.bg, overflow: 'hidden' }}>
+      {focused ? (
+        <CashMap
+          center={pickup.coords}
+          markers={[
+            { id: 'me', coords: pickup.coords, color: '#1F6F6A' },
+            ...(destination ? [{ id: 'dest', coords: destination.coords, color: '#C9842A' }] : []),
+          ]}
+          route={destination ? [pickup.coords, destination.coords] : undefined}
+        />
+      ) : null}
+      <View style={{ position: 'absolute', top: 56, left: 16, right: 16, flexDirection: 'row', gap: 8, zIndex: 2 }}>
         {places.slice(0, 2).map((place) => (
           <Pressable
             key={place.id}
@@ -57,6 +60,7 @@ export default function HomeMap() {
           left: 16,
           right: 16,
           bottom: 24,
+          zIndex: 2,
           backgroundColor: passengerTheme.mapOverlay,
           borderRadius: 22,
           padding: 16,
